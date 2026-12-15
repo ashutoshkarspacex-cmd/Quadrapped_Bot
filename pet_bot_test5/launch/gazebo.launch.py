@@ -72,8 +72,8 @@ def generate_launch_description():
 
     gazebo = ExecuteProcess(
         cmd=[
-            'ign',
-            'gazebo',
+            'gz',
+            'sim',
             '-r',
             '-v',
             '4',
@@ -119,7 +119,7 @@ def generate_launch_description():
                 cmd=[
                     'ros2',
                     'run',
-                    'ros_ign_gazebo',
+                    'ros_gz_sim',
                     'create',
 
                     '-world',

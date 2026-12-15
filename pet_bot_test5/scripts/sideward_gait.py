@@ -14,12 +14,12 @@ RATE = 50.0
 CYCLE_TIME = 1.4#0.8
 
 STEP_HEIGHT = 0.03 # 0.025
-BODY_HEIGHT = 0.17 #0.17
+BODY_HEIGHT = 0.12 #0.17
 SIDE_STEP = 0.03# 0.03
 
 STARTUP_HOLD = 1.0
 
-DIRECTION = 1
+DIRECTION=1
 
 LEGS = ["FL", "FR", "RL", "RR"]
 
@@ -150,16 +150,13 @@ class SideWalk(Node):
         self.prev_swing = {leg: False for leg in LEGS}
 
 
-        self.timer = self.create_timer(
-            1.0 / RATE,
-            self.update
-        )
+       
 
         self.prev_phase = 0.0
         self.cycles = 0
         self.max_cycles = steps
 
-    def update(self,direction):
+    def update(self):
 
         now = self.get_clock().now().nanoseconds * 1e-9
         t = now - self.t0
@@ -180,7 +177,7 @@ class SideWalk(Node):
             self.get_logger().info("Sideways step complete")
             self.timer.cancel()
             return
-        DIRECTION=direction
+        
         if DIRECTION== 1:
 
             if phase < 0.25:
@@ -199,7 +196,7 @@ class SideWalk(Node):
                 swing_legs = []
                 s = 0
 
-        else:
+        elif DIRECTION==-1:
 
             if phase < 0.25:
                 swing_legs = SWING_B

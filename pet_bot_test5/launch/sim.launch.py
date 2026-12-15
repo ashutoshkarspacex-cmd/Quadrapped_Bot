@@ -43,21 +43,29 @@ def generate_launch_description():
     )
 
 
-    # ============================================================
-    # IGNITION GAZEBO
-    # ============================================================
+# ============================================================
+# GAZEBO HARMONIC
+# ============================================================
 
     gazebo = ExecuteProcess(
-        cmd=[
-            'ign',
-            'gazebo',
-            '-r',
-            '-v',
-            '4',
-            world_file
-        ],
-        output='screen'
-    )
+    cmd=[
+        'env',
+        '-u',
+        'WAYLAND_DISPLAY',
+        'gz',
+        'sim',
+        '-r',
+        '-v',
+        '4',
+        world_file,
+        '--render-engine',
+        'ogre'
+    ],
+    additional_env={
+        'QT_QPA_PLATFORM': 'xcb'
+    },
+    output='screen'
+)
 
 
     # ============================================================
@@ -102,7 +110,7 @@ def generate_launch_description():
                 cmd=[
                     'ros2',
                     'run',
-                    'ros_ign_gazebo',
+                    'ros_gz_sim',
                     'create',
 
                     '-world',
