@@ -5,6 +5,8 @@
 <robot
   name="pet_bot_test5"
   xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="controller_config"
+           default="$(find pet_bot_test5)/config/pet_bot_controllers.yaml"/>
   <xacro:include filename="$(find pet_bot_test5)/urdf/ros2_control.xacro"/>
   <xacro:include filename="$(find pet_bot_test5)/urdf/sensors.xacro"/>
   <link

@@ -251,7 +251,7 @@
 
 <gazebo>
   <plugin filename="libgz_ros2_control-system.so" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
-    <parameters> $(find pet_bot_test5)/config/pet_bot_controllers.yaml</parameters>
+     <parameters>$(arg controller_config)</parameters>
   </plugin>
 </gazebo>
 

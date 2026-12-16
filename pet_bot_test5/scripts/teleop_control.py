@@ -50,9 +50,9 @@ class teleop_control(Node):
         elif self.vx<-0.1:
             self.backward_gait.update()
         elif self.vy>0.1:
-            self.sideward_gait.update(1)
+            self.sideward_gait.update()
         elif self.vy<-0.1:
-            self.sideward_gait.update(-1)
+            self.sideward_gait.update()
         else:
             self.forward_gait.publish_neutral()    
                     

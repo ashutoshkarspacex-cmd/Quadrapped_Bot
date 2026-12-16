@@ -1,0 +1,124 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="pet_bot_champ">
+  <link name="base_link" />
+  <link name="servoroterf1_Link" />
+  <link name="upperlegf1_Link" />
+  <link name="lowerlegf1_Link" />
+  <link name="footf1_Link" />
+  <link name="servoroterf2_Link" />
+  <link name="upperlegf2_Link" />
+  <link name="lowerlegf2_Link" />
+  <link name="footf2_Link" />
+  <link name="servoroter1_Link" />
+  <link name="upperlegb1_Link" />
+  <link name="lowerlegb1_Link" />
+  <link name="footb1_Link" />
+  <link name="servoroterb2_Link" />
+  <link name="upperlegb2_Link" />
+  <link name="lowerlegb2_Link" />
+  <link name="footb2_Link" />
+  <joint name="servoroterf1" type="revolute">
+    <parent link="base_link" />
+    <child link="servoroterf1_Link" />
+    <origin xyz="0.045 -0.07175 0" rpy="-1.5707963267949 -0.287466448416683 3.14159265358979" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-1.57" upper="1.57" effort="30" velocity="5" />
+  </joint>
+  <joint name="upperlegf1" type="revolute">
+    <parent link="servoroterf1_Link" />
+    <child link="upperlegf1_Link" />
+    <origin xyz="-0.0469999999999993 0 0.016899999999999" rpy="0.728026894968978 0 3.14159265358979" />
+    <axis xyz="-1 0 0" />
+    <limit lower="-1.57" upper="1.57" effort="30" velocity="5" />
+  </joint>
+  <joint name="lowerlegf1" type="revolute">
+    <parent link="upperlegf1_Link" />
+    <child link="lowerlegf1_Link" />
+    <origin xyz="0 -0.099939 -0.0035" rpy="0 0 0" />
+    <axis xyz="-1 0 0" />
+    <limit lower="-1.57" upper="1.57" effort="30" velocity="5" />
+  </joint>
+  <joint name="left_front_foot_fixed" type="fixed">
+    <parent link="lowerlegf1_Link" />
+    <child link="footf1_Link" />
+    <origin xyz="0 0 0.1" rpy="0 0 0" />
+  </joint>
+  <joint name="servoroterf2" type="revolute">
+    <parent link="base_link" />
+    <child link="servoroterf2_Link" />
+    <origin xyz="-0.045 -0.06775 0" rpy="1.5707963267949 0.310359931259129 3.14159265358979" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.57" upper="1.57" effort="30" velocity="5" />
+  </joint>
+  <joint name="upperlegf2" type="revolute">
+    <parent link="servoroterf2_Link" />
+    <child link="upperlegf2_Link" />
+    <origin xyz="0.0469999999999978 0 -0.020900000000001" rpy="2.40379177778919 0 0" />
+    <axis xyz="-1 0 0" />
+    <limit lower="-1.57" upper="1.57" effort="30" velocity="5" />
+  </joint>
+  <joint name="lowerlegf2" type="revolute">
+    <parent link="upperlegf2_Link" />
+    <child link="lowerlegf2_Link" />
+    <origin xyz="0.00628000000000288 0.0999387312306899 -0.00350000000000066" rpy="0 0 0" />
+    <axis xyz="-1 0 0" />
+    <limit lower="-1.57" upper="1.57" effort="30" velocity="5" />
+  </joint>
+  <joint name="right_front_foot_fixed" type="fixed">
+    <parent link="lowerlegf2_Link" />
+    <child link="footf2_Link" />
+    <origin xyz="0 0 0.1" rpy="0 0 0" />
+  </joint>
+  <joint name="servoroter1" type="revolute">
+    <parent link="base_link" />
+    <child link="servoroter1_Link" />
+    <origin xyz="0.045 0.07175 0" rpy="-1.5707963267949 -1.3277916145548 0" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-1.57" upper="2.57" effort="30" velocity="5" />
+  </joint>
+  <joint name="upperlegb1" type="revolute">
+    <parent link="servoroter1_Link" />
+    <child link="upperlegb1_Link" />
+    <origin xyz="0 0.0469999999999999 0.036900000000006" rpy="-0.725006133955254 0 -1.5707963267949" />
+    <axis xyz="-1 0 0" />
+    <limit lower="-1.57" upper="1.57" effort="30" velocity="5" />
+  </joint>
+  <joint name="lowerlegb1" type="revolute">
+    <parent link="upperlegb1_Link" />
+    <child link="lowerlegb1_Link" />
+    <origin xyz="0 -0.0999387312306895 0.00350000000000002" rpy="3.14159265358979 0 -3.14159265358979" />
+    <axis xyz="-1 0 0" />
+    <limit lower="-1.57" upper="1.57" effort="30" velocity="5" />
+  </joint>
+  <joint name="left_hind_foot_fixed" type="fixed">
+    <parent link="lowerlegb1_Link" />
+    <child link="footb1_Link" />
+    <origin xyz="0 0 0.1" rpy="0 0 0" />
+  </joint>
+  <joint name="servoroterb2" type="revolute">
+    <parent link="base_link" />
+    <child link="servoroterb2_Link" />
+    <origin xyz="-0.045 0.07175 0" rpy="1.5707963267949 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.57" upper="1.57" effort="30" velocity="5" />
+  </joint>
+  <joint name="upperlegb2" type="revolute">
+    <parent link="servoroterb2_Link" />
+    <child link="upperlegb2_Link" />
+    <origin xyz="-0.0451837737110403 -0.0129393428438027 -0.036900000000002" rpy="0 0 0" />
+    <axis xyz="0.961356887468951 0.275305166889419 0" />
+    <limit lower="-1.57" upper="1.57" effort="30" velocity="5" />
+  </joint>
+  <joint name="lowerlegb2" type="revolute">
+    <parent link="upperlegb2_Link" />
+    <child link="lowerlegb2_Link" />
+    <origin xyz="0.0128499340788746 -0.0612170589481467 -0.0781511413091099" rpy="0 0 0" />
+    <axis xyz="0.961356887468951 0.275305166889419 0" />
+    <limit lower="-1.57" upper="1.57" effort="30" velocity="5" />
+  </joint>
+  <joint name="right_hind_foot_fixed" type="fixed">
+    <parent link="lowerlegb2_Link" />
+    <child link="footb2_Link" />
+    <origin xyz="0 0 0.1" rpy="0 0 0" />
+  </joint>
+</robot>
