@@ -19,7 +19,7 @@ def generate_launch_description():
             executable='robot_state_publisher',
             name='robot_state_publisher',
             output='screen',
-            parameters=[{'robot_description': open(urdf_file).read()}]
+            parameters=[{'robot_description': open(urdf_file).read(),'use_sim_time': True}]
         ),
 
         # Joint State Publisher GUI
